@@ -41,8 +41,8 @@
   "jobTitle": "Lead Software Engineer",
   "url": "https://roshdy.github.io/portfolio",
   "email": "roshdy89@gmail.com",
-  "telephone": "+966562406698",
-  "mobile": "+201127848830",
+  "mobile_SA": "+966562406698",
+  "mobile_EG": "+201127848830",
   "image": "https://roshdy.github.io/portfolio/profile.png",
   "address": [
     {
@@ -146,12 +146,18 @@
     }
 
     /* ─── CV DOWNLOAD BUTTON ─────────────────────────────────────────── */
+    .cv-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: stretch;
+    }
+
     .btn-cv {
       background: var(--bg3);
       border: 1.5px solid var(--card-border);
       color: var(--text) !important;
       border-radius: 8px;
-      padding: .42rem .85rem;
+      padding: .62rem .85rem;
       font-size: .82rem;
       font-weight: 600;
       display: flex;
@@ -160,6 +166,7 @@
       transition: border-color .2s, background .2s, transform .2s;
       white-space: nowrap;
       cursor: pointer;
+      height: 38px;
     }
 
     .btn-cv:hover {
@@ -171,6 +178,97 @@
 
     .btn-cv svg {
       flex-shrink: 0;
+    }
+
+    .btn-cv-label {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-cv-caret {
+      width: 12px;
+      height: 12px;
+      transition: transform .2s ease;
+    }
+
+    .cv-dropdown.open .btn-cv-caret {
+      transform: rotate(180deg);
+    }
+
+    .cv-dropdown-menu {
+      position: absolute;
+      top: calc(100% + .45rem);
+      right: 0;
+      display: none;
+      flex-direction: column;
+      gap: .25rem;
+      min-width: 112px;
+      padding: .35rem;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      background: var(--bg2);
+      box-shadow: var(--shadow);
+      z-index: 110;
+    }
+
+    .cv-dropdown.open .cv-dropdown-menu {
+      display: flex;
+    }
+
+    .cv-dropdown-item {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      border-radius: 8px;
+      padding: .45rem .7rem;
+      font-size: .82rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      width: 100%;
+    }
+
+    .cv-dropdown-item:hover {
+      background: var(--bg3);
+      color: var(--accent2);
+    }
+
+    .cv-flag-sphere {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      padding: 2px;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 70% 75%, rgba(0, 0, 0, 0.18) 0%, transparent 50%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.12));
+      box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.22),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.22),
+        inset 0 2px 6px rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .cv-flag-sphere img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.02);
+    }
+
+    .cv-dropdown-item-label {
+      line-height: 1;
     }
 
     /* ─── RESET ─────────────────────────────────────────────────────── */
@@ -371,6 +469,7 @@
       padding: .45rem .6rem;
       font-size: 1rem;
       transition: background .2s, transform .2s;
+      height: 38px;
     }
 
     #theme-toggle:hover {
@@ -389,6 +488,9 @@
       font-weight: 600;
       transition: opacity .2s, transform .2s;
       white-space: nowrap;
+      height: 38px;
+      display: flex;
+      align-items: center;
     }
 
     .btn-hire:hover {
@@ -1928,13 +2030,17 @@
         display: none;
       }
 
-      .btn-cv span {
+      .btn-cv-label {
         display: none;
       }
 
       .btn-cv {
         padding: .32rem .5rem;
         min-width: unset;
+      }
+
+      .cv-dropdown-menu {
+        min-width: 96px;
       }
     }
 
@@ -2333,14 +2439,27 @@
       </div>
       <div class="nav-actions">
         <button id="theme-toggle" aria-label="Toggle theme"><span class="icon-moon"><i data-lucide="moon"></i></span><span class="icon-sun" style="display:none"><i data-lucide="sun"></i></span></button>
-        <a href="#" onclick="generateAndDownloadCV();return false;" class="btn-cv" title="Download CV">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          CV
-        </a>
+        <div class="cv-dropdown" id="cv-dropdown">
+          <button type="button" class="btn-cv" id="cv-dropdown-toggle" aria-haspopup="menu" aria-expanded="false" title="Download CV">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span class="btn-cv-label">CV</span>
+            <i data-lucide="chevron-down" class="btn-cv-caret"></i>
+          </button>
+          <div class="cv-dropdown-menu" id="cv-dropdown-menu" role="menu" aria-label="Download CV by country">
+            <button type="button" class="cv-dropdown-item" data-country="EG" role="menuitem">
+              <span class="cv-flag-sphere" aria-hidden="true"><img src="https://api.iconify.design/circle-flags:eg.svg" alt="" /></span>
+              <span class="cv-dropdown-item-label">EG</span>
+            </button>
+            <button type="button" class="cv-dropdown-item" data-country="SA" role="menuitem">
+              <span class="cv-flag-sphere" aria-hidden="true"><img src="https://api.iconify.design/circle-flags:sa.svg" alt="" /></span>
+              <span class="cv-dropdown-item-label">SA</span>
+            </button>
+          </div>
+        </div>
         <a href="mailto:roshdy89@gmail.com" class="btn-hire">Hire Me</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
@@ -2389,7 +2508,7 @@
           <span class="badge title"><i data-lucide="map-pin"></i> Riyadh, KSA</span>
           <span class="badge title"><i data-lucide="map-pin"></i> Cairo, EG</span>
           <p class="hero-summary">
-            Lead Software Engineer / Tech Lead / Technical Project Manager with 15+ years of experience delivering fintech, trading,
+            Lead Software Engineer / Tech Lead / Technical Project Manager / Solution Architect with 15+ years of experience delivering fintech, trading,
             and enterprise platforms across C#/.NET, React, Node.js, microservices, AWS, Oracle, and MongoDB. Proven record of rescuing
             high-risk launches, leading cross-functional teams, and delivering measurable performance, scale, and delivery improvements.
           </p>
@@ -3460,6 +3579,47 @@
       html.setAttribute('data-theme', dark ? 'dark' : 'light');
       moonIcon.style.display = dark ? '' : 'none';
       sunIcon.style.display = dark ? 'none' : '';
+    });
+
+    /* ── CV Dropdown ─────────────────────────────────────────────── */
+    const cvDropdown = document.getElementById('cv-dropdown');
+    const cvDropdownToggle = document.getElementById('cv-dropdown-toggle');
+    const cvDropdownMenu = document.getElementById('cv-dropdown-menu');
+
+    function closeCvDropdown() {
+      if (!cvDropdown) return;
+      cvDropdown.classList.remove('open');
+      if (cvDropdownToggle) cvDropdownToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleCvDropdown() {
+      if (!cvDropdown || !cvDropdownToggle) return;
+      const isOpen = cvDropdown.classList.toggle('open');
+      cvDropdownToggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    if (cvDropdownToggle) {
+      cvDropdownToggle.addEventListener('click', (event) => {
+        event.preventDefault();
+        toggleCvDropdown();
+      });
+    }
+
+    if (cvDropdownMenu) {
+      cvDropdownMenu.querySelectorAll('.cv-dropdown-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          generateAndDownloadCV(item.dataset.country);
+          closeCvDropdown();
+        });
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      if (cvDropdown && !cvDropdown.contains(event.target)) closeCvDropdown();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeCvDropdown();
     });
 
     /* ── Hamburger / Mobile Menu ──────────────────────────────────── */
