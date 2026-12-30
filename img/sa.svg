@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <defs>
+    <clipPath id="flag-clip"><circle cx="18" cy="18" r="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#flag-clip)">
+    <path fill="#006c35" d="M0 0h36v36H0z"/>
+    <text x="18" y="15" fill="#fff" font-family="Arial,sans-serif" font-size="4.2" text-anchor="middle" direction="rtl" unicode-bidi="bidi-override">لا إله إلا الله</text>
+    <text x="18" y="19.7" fill="#fff" font-family="Arial,sans-serif" font-size="3.8" text-anchor="middle" direction="rtl" unicode-bidi="bidi-override">محمد رسول الله</text>
+    <path d="M8 24h20l-1.5 1.2m-17-2.2-.8 1.1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  </g>
+</svg>
