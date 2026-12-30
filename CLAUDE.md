@@ -1,7 +1,7 @@
 # Portfolio Project — Claude Context
 
 ## What this is
-A single-file interactive portfolio SPA for **M. Roshdy Kamel** (Lead Software Engineer, Riyadh KSA).
+A single-file interactive portfolio SPA for **M. Roshdy Kamel** (Principal Enterprise Solutions Architect, Pinnacle Misr).
 Built as a standalone `index.html` — no framework, no build step, no npm.
 
 ## File structure
@@ -12,7 +12,7 @@ Built as a standalone `index.html` — no framework, no build step, no npm.
   CLAUDE.md            ← this file
 ```
 
-The CV links directly to Google Drive — no local PDF needed.
+The CV is generated as a country-specific PDF from the portfolio content.
 
 ## What's already built
 - Particle canvas background (animated, connects nearby dots)
@@ -22,7 +22,7 @@ The CV links directly to Google Drive — no local PDF needed.
 - Sections: Hero → About → Experience (timeline) → Projects → Skills → Education → Contact
 - Fade-in on scroll, staggered timeline animations, animated skill bars
 - **Profile photo** in hero right column — gradient ring, pulsing glow, fallback to "MRK" initials
-- **Download CV** button in nav + hero CTAs → Google Drive direct download
+- **Download CV** button in nav → country-specific PDF generated from current portfolio content
 - **Company logos** — Clearbit real logos for Mal Fintech, VIBO, Albawardi, KEE Action Sports, Al-Jazira Capital; SVG initials for EBS, Al-Joman, UIG, Egyptian Army, Barada, SuperKoshk
 - Full deploy tweaks: OG tags, Twitter Card, JSON-LD Person schema, canonical, favicon, robots, theme-color, lazy loading
 
@@ -35,8 +35,8 @@ The CV links directly to Google Drive — no local PDF needed.
 | Email | roshdy89@gmail.com |
 | Phone | +966 562 406 698 |
 | LinkedIn | linkedin.com/in/roshdy-kamel |
-| CV Google Drive ID | `1d3vyAHQUUpMAGZBaLxjMCrZRAQPTCtxf` |
-| Canonical domain (placeholder) | `https://roshdy.dev` — update when deployed |
+| CV generation | Client-side PDF generated from portfolio content |
+| Canonical URL | `https://roshdy.github.io/portfolio/` |
 
 ## CSS variable reference
 ```css
@@ -59,10 +59,7 @@ The CV links directly to Google Drive — no local PDF needed.
 - **No web presence** → inline `data:image/svg+xml` with dark bg + colored initials, no external dependency
 
 ## What still needs doing (known TODOs)
-- [ ] Place `profile.jpg` in project folder
-- [ ] Update canonical URL from `https://roshdy.dev` to real deployed domain
-- [ ] Update `og:image` and `twitter:image` meta to a real hosted image URL
-- [ ] Test CV download button (Google Drive link is live)
+- [ ] Test generated CV output for both Egypt and Saudi Arabia
 
 ## How to preview locally
 Install the **Live Server** VS Code extension → right-click `portfolio.html` → Open with Live Server.

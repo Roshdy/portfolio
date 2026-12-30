@@ -19,6 +19,7 @@ const TECH_ICONS = {
   'React.js':       'devicon-react-original colored',
   'React Native':   'devicon-react-original colored',
   'React-Native':   'devicon-react-original colored',
+  'Vue 3':          'devicon-vuejs-plain colored',
   'Redux':          'devicon-redux-original colored',
   'HTML':           'devicon-html5-plain colored',
   'HTML5':          'devicon-html5-plain colored',
@@ -61,13 +62,17 @@ const TECH_ICONS = {
   'AWS':            'devicon-amazonwebservices-plain-wordmark colored',
   'Google Cloud':   'devicon-googlecloud-plain colored',
   'Docker':         'devicon-docker-plain colored',
+  'Kubernetes':     'devicon-kubernetes-plain colored',
   'GitHub Actions': 'devicon-githubactions-plain colored',
   'GitLab':         'devicon-gitlab-plain colored',
+  'Portainer':      { si: 'portainer' },
+  'Expo':           { si: 'expo' },
   'Figma':          'devicon-figma-plain colored',
 
   /* ── Databases ──────────────────────────────────────────────────── */
   'MongoDB':        'devicon-mongodb-plain colored',
   'MySQL':          'devicon-mysql-plain colored',
+  'MariaDB':        'devicon-mariadb-plain colored',
   'Oracle':         'devicon-oracle-original colored',
   'PL/SQL':         'devicon-oracle-original colored',
   'SQL Server':     { img: 'https://img.icons8.com/color/48/microsoft-sql-server.png' },
@@ -83,6 +88,8 @@ const TECH_ICONS = {
   'IIS':            { img: 'https://www.deepnetsecurity.com/wp-content/uploads/MFA-for-IIS-Websites.png' },
   'Xcode':          'devicon-xcode-plain colored',
   'Cordova':        { si: 'apachecordova' },
+  'Frappe':         { si: 'frappe' },
+  'ERPNext':        { si: 'erpnext' },
 };
 
 const SI_BASE = 'https://cdn.simpleicons.org/';
