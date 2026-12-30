@@ -1264,12 +1264,6 @@
       gap: .35rem;
       min-width: 52px;
       text-align: center;
-
-      &.contrast > img,
-      &.contrast > i {
-        background-color: color-mix(in srgb, #14c1b9 40%, transparent);
-        border-radius: 4px;
-      }
     }
 
     .tech-tag i[class*="devicon"],
@@ -1296,6 +1290,14 @@
     @media(max-width:768px) {
       .tech-tag {
         flex: 1 0 auto;
+      }
+    }
+
+    [data-theme="dark"] {
+      .contrast > img,
+      .contrast > i {
+        background-color: color-mix(in srgb, #14c1b9 40%, transparent);
+        border-radius: 4px;
       }
     }
 
