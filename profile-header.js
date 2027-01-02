@@ -70,7 +70,7 @@
     hero.classList.toggle('collapsing', y > 0);
     hero.style.setProperty('--collapse', clamp(y / first));
     bar.style.setProperty('--surface', clamp((y - first * .7) / ((first + end) / 2 - first * .7)));
-    bar.style.setProperty('--status', clamp((y - end * .75) / (end * .25)));
+    bar.style.setProperty('--status', clamp((y - end * .9) / (end * .1)));
 
     texts.forEach(item => {
       const t = ease(clamp(y / item.travel));
