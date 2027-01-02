@@ -858,6 +858,7 @@ section {
   }
 
   section {
+    padding: clamp(1.5rem, 1vh, 6.5rem) 0;
     scroll-margin-top: 112px;
   }
 
