@@ -65,7 +65,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <style>
     /* ─── CSS VARIABLES ─────────────────────────────────────────────── */
@@ -1368,6 +1368,16 @@
       border-radius: 10px
     }
 
+    /* Transparent or wide logos: show whole, on white so they read in both themes */
+    .project-logo.logo-light {
+      background: #fff
+    }
+
+    .project-logo.logo-light img {
+      object-fit: contain;
+      padding: 5px
+    }
+
     .project-links {
       display: flex;
       gap: .5rem
@@ -2425,6 +2435,7 @@
       color: #e25555;
     }
   </style>
+  <link rel="stylesheet" href="./theme.css" />
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="./cv.js"></script>
@@ -2435,7 +2446,7 @@
 
 <body>
 
-  <!-- Canvas background particles -->
+  <!-- Canvas background, drawn by background.js -->
   <canvas id="canvas-bg"></canvas>
 
   <!-- ─── TOP NAV ──────────────────────────────────────────────────── -->
@@ -2482,6 +2493,15 @@
     </div>
   </nav>
 
+  <!-- Compact profile card: the hero collapses into it on scroll (profile-header.js) -->
+  <a href="#hero" class="profile-bar" id="profile-bar" aria-label="M. Roshdy Kamel, back to top" inert>
+    <span class="pb-surface"></span>
+    <span class="pb-avatar"><span class="pb-photo"><img src="./profile.png" alt="" /></span></span>
+    <span class="pb-name"><span class="pb-first">M. Roshdy</span> <span class="pb-last gradient-text">Kamel</span></span>
+    <span class="pb-title">Principal Enterprise Solutions Architect</span>
+    <span class="pb-status">Available for opportunities</span>
+  </a>
+
   <!-- Mobile menu -->
   <div class="mobile-menu" id="mobile-menu">
     <a href="#hero" class="mobile-nav-link"><i data-lucide="home"></i> Home</a>
@@ -2517,7 +2537,7 @@
               <img src="./profile.png" alt="M. Roshdy Kamel" loading="eager" onerror="this.style.display='none'" />
             </div>
           </div>
-          <h1 class="hero-name">M. Roshdy<br><span class="gradient-text">Kamel</span></h1>
+          <h1 class="hero-name"><span class="hero-first">M. Roshdy</span> <span class="gradient-text">Kamel</span></h1>
           <p class="hero-title">Principal Enterprise Solutions Architect</p>
           <span class="badge title"><i data-lucide="map-pin"></i> Cairo, EG</span>
           <span class="badge title"><i data-lucide="map-pin"></i> Riyadh, KSA</span>
@@ -2955,8 +2975,8 @@
         <!-- Mal Fintech -->
         <div class="project-card fade-in">
           <div class="project-header">
-            <div class="project-logo">
-              <img src="https://logo.clearbit.com/malfintech.com" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=malfintech.com&sz=64'" alt="Mal Fintech logo" loading="lazy" />
+            <div class="project-logo logo-light">
+              <img src="./img/malfintech.webp" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Mal Fintech logo" loading="lazy" />
               <span class="logo-fallback"><i data-lucide="building-2"></i></span>
             </div>
             <div class="project-links">
@@ -2985,7 +3005,7 @@
         <div class="project-card fade-in">
           <div class="project-header">
             <div class="project-logo">
-              <img src="https://logo.clearbit.com/viboapp.com" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=viboapp.com&sz=64'" alt="VIBO logo" loading="lazy" />
+              <img src="./img/vibo.webp" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'" alt="VIBO logo" loading="lazy" />
               <span class="logo-fallback"><i data-lucide="building-2"></i></span>
             </div>
             <div class="project-links">
@@ -3040,8 +3060,8 @@
         <!-- Albawardi -->
         <div class="project-card fade-in">
           <div class="project-header">
-            <div class="project-logo">
-              <img src="https://logo.clearbit.com/albawardi.com" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=albawardi.com&sz=64'" alt="Albawardi logo" loading="lazy" />
+            <div class="project-logo logo-light">
+              <img src="./img/albawardi.svg" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Albawardi logo" loading="lazy" />
               <span class="logo-fallback"><i data-lucide="building-2"></i></span>
             </div>
             <div class="project-links">
@@ -3225,7 +3245,7 @@
         </div>
 
         <div class="skills-visual fade-in">
-          <p style="font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.25rem;">Proficiency</p>
+          <div class="skill-category"><h3>Proficiency</h3></div>
 
           <div class="skill-bar-item">
             <div class="skill-bar-header"><span>React / React-Native</span><span>95%</span></div>
@@ -3380,8 +3400,7 @@
           <a class="cert-card" href="https://pmi.org" target="_blank" rel="noopener">
             <span class="cert-ext-link"><i data-lucide="external-link"></i></span>
             <div class="project-logo">
-              <img src="https://logo.clearbit.com/pmi.org" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=pmi.org&sz=64'" alt="PMI logo" loading="lazy" />
-              <span class="logo-fallback"><i data-lucide="building-2"></i></span>
+              <span class="logo-fallback" style="display:flex"><i data-lucide="award"></i></span>
             </div>
             <div class="cert-info">
               <h4>PMP</h4>
@@ -3391,8 +3410,8 @@
           </a>
           <a class="cert-card" href="https://credentials.professional.mit.edu/cf6a60ce-fdeb-4f75-90ca-87e3a14456b9#acc.JGCUqE4c" target="_blank" rel="noopener">
             <span class="cert-ext-link"><i data-lucide="external-link"></i></span>
-            <div class="project-logo">
-              <img src="https://logo.clearbit.com/mit.edu" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=mit.edu&sz=64'" alt="MIT logo" loading="lazy" />
+            <div class="project-logo logo-light">
+              <img src="./img/mit.png" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'" alt="MIT logo" loading="lazy" />
               <span class="logo-fallback"><i data-lucide="building-2"></i></span>
             </div>
             <div class="cert-info">
@@ -3425,8 +3444,8 @@
             </div>
           </div>
           <div class="cert-card">
-            <div class="project-logo">
-              <img src="https://logo.clearbit.com/php.net" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=php.net&sz=64'" alt="PHP logo" loading="lazy" />
+            <div class="project-logo logo-light">
+              <img src="./img/php.svg" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'" alt="PHP logo" loading="lazy" />
               <span class="logo-fallback"><i data-lucide="code-2"></i></span>
             </div>
             <div class="cert-info">
@@ -3577,66 +3596,9 @@
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <!-- JAVASCRIPT -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
+  <script src="./background.js"></script>
+  <script src="./profile-header.js"></script>
   <script>
-    /* ── Particle Canvas ─────────────────────────────────────────── */
-    (function () {
-      const canvas = document.getElementById('canvas-bg');
-      const ctx = canvas.getContext('2d');
-      let W, H, particles = [], mouse = { x: null, y: null };
-
-      function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-      window.addEventListener('resize', resize); resize();
-
-      function getAccent() {
-        return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#6c63ff';
-      }
-
-      function Particle() {
-        this.x = Math.random() * W;
-        this.y = Math.random() * H;
-        this.r = Math.random() * 2 + .5;
-        this.vx = (Math.random() - .5) * .3;
-        this.vy = (Math.random() - .5) * .3;
-        this.alpha = Math.random() * .5 + .1;
-      }
-      Particle.prototype.update = function () {
-        this.x += this.vx; this.y += this.vy;
-        if (this.x < 0 || this.x > W) this.vx *= -1;
-        if (this.y < 0 || this.y > H) this.vy *= -1;
-      };
-
-      for (let i = 0; i < 80; i++) particles.push(new Particle());
-
-      function draw() {
-        ctx.clearRect(0, 0, W, H);
-        const accent = getAccent();
-        particles.forEach(p => {
-          p.update();
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(108,99,255,${p.alpha})`;
-          ctx.fill();
-        });
-        // draw lines between close particles
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 120) {
-              ctx.beginPath();
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.strokeStyle = `rgba(108,99,255,${.15 * (1 - dist / 120)})`;
-              ctx.lineWidth = .6;
-              ctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(draw);
-      }
-      draw();
-    })();
-
     /* ── Theme Toggle ─────────────────────────────────────────────── */
     const html = document.documentElement;
     const themeBtn = document.getElementById('theme-toggle');
@@ -3723,7 +3685,7 @@
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 60) {
         return sections[sections.length - 1];
       }
-      const scrollY = window.scrollY + 100;
+      const scrollY = window.scrollY + 160;
       let active = sections[0];
       sections.forEach(id => {
         const el = document.getElementById(id);

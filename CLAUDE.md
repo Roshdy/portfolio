@@ -2,12 +2,15 @@
 
 ## What this is
 A single-file interactive portfolio SPA for **M. Roshdy Kamel** (Principal Enterprise Solutions Architect, Pinnacle Misr).
-Built as a standalone `index.html` — no framework, no build step, no npm.
+Built as static files — no framework, no build step, no npm.
 
 ## File structure
 ```
 /your-project-folder
-  index.html       ← the entire site (HTML + CSS + JS in one file)
+  index.html       ← content, base styles and page logic
+  theme.css            ← visual theme, loaded after the base styles (colors, type, cards, hero)
+  background.js        ← animated circuit background + pointer light on cards
+  profile-header.js    ← collapses the hero identity into a fixed profile card on scroll
   profile.jpg          ← place your photo here (referenced as ./profile.jpg)
   CLAUDE.md            ← this file
 ```
@@ -15,7 +18,7 @@ Built as a standalone `index.html` — no framework, no build step, no npm.
 The CV is generated as a country-specific PDF from the portfolio content.
 
 ## What's already built
-- Particle canvas background (animated, connects nearby dots)
+- Circuit-trace canvas background with moving packets; lights up near the pointer, static under reduced motion
 - Dark / light theme toggle
 - Fixed top nav with scroll-active highlight + hamburger mobile menu
 - Side nav dots (right edge, hover shows label)
@@ -23,40 +26,28 @@ The CV is generated as a country-specific PDF from the portfolio content.
 - Fade-in on scroll, staggered timeline animations, animated skill bars
 - **Profile photo** in hero right column — gradient ring, pulsing glow, fallback to "MRK" initials
 - **Download CV** button in nav → country-specific PDF generated from current portfolio content
-- **Company logos** — Clearbit real logos for Mal Fintech, VIBO, Albawardi, KEE Action Sports, Al-Jazira Capital; SVG initials for EBS, Al-Joman, UIG, Egyptian Army, Barada, SuperKoshk
+- **Company logos** — stored in `img/`, with a Lucide icon as fallback
 - Full deploy tweaks: OG tags, Twitter Card, JSON-LD Person schema, canonical, favicon, robots, theme-color, lazy loading
 
 ## Key constants to know
 | Thing | Value |
 |---|---|
-| Accent color | `#6c63ff` (purple) |
-| Accent 2 | `#00d4aa` (teal) |
-| Font | Inter (body), JetBrains Mono (code card) |
+| Accent color | purple, for structure and emphasis (`#8f87ff` text, `#6c63ff` fills) |
+| Accent 2 | `#00d4aa` (teal), for live and clickable things |
+| Font | Archivo (body, widened for headings), JetBrains Mono (labels, code card) |
 | Email | roshdy89@gmail.com |
 | Phone | +966 562 406 698 |
 | LinkedIn | linkedin.com/in/roshdy-kamel |
 | CV generation | Client-side PDF generated from portfolio content |
 | Canonical URL | `https://roshdy.github.io/portfolio/` |
 
-## CSS variable reference
-```css
---accent        #6c63ff   /* primary purple */
---accent2       #00d4aa   /* teal */
---accent-glow   rgba(108,99,255,.35)
---accent2-glow  rgba(0,212,170,.25)
---bg            #0a0a0f   /* page background (dark) */
---bg2           #111118
---bg3           #1a1a28   /* card backgrounds */
---card          #14141f
---card-border   rgba(108,99,255,.18)
---text          #e8e8f0
---text2         #9898b8   /* secondary text */
---text3         #5a5a7a   /* muted text */
-```
+## CSS variables
+The live values for dark and light are at the top of `theme.css`. They override the base values in `index.html`.
 
 ## Company logos approach
-- **Has real domain** → `https://logo.clearbit.com/{domain}` with onerror fallback to Google Favicon API
-- **No web presence** → inline `data:image/svg+xml` with dark bg + colored initials, no external dependency
+- Logos are files in `img/`, referenced as `./img/{name}`, with an `onerror` fallback to a Lucide icon. Do not use an outside logo service (Clearbit's closed on 8 December 2025)
+- Transparent or wide logos: add the `logo-light` class to `.project-logo` for a white tile that shows the whole logo
+- PMI shows an icon on purpose: PMI only allows its logo under its own agreement
 
 ## What still needs doing (known TODOs)
 - [ ] Test generated CV output for both Egypt and Saudi Arabia

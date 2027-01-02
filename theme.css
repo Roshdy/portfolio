@@ -1,0 +1,988 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Visual theme, loaded after the base styles in index.html.
+
+   Idea: the page is a live systems diagram. Violet marks structure and
+   emphasis. Teal marks anything live or clickable.
+   The moving background is drawn by background.js.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --accent: #8f87ff;
+  --accent-solid: #6c63ff;
+  --accent2: #00d4aa;
+  --on-accent2: #04140f;
+  --accent-glow: rgba(108, 99, 255, .28);
+  --accent2-glow: rgba(0, 212, 170, .2);
+
+  --bg: #080914;
+  --bg2: #0e1020;
+  --bg3: #171a30;
+  --card: rgba(15, 17, 35, .88);
+  --card-border: rgba(143, 135, 255, .2);
+  --text: #eceefa;
+  --text2: #a9aecb;
+  --text3: #8388a8;
+  --nav-bg: rgba(8, 9, 20, .82);
+  --shadow: 0 18px 50px rgba(2, 3, 12, .55);
+
+  --frost: rgba(8, 9, 20, .66);
+  --glass-hi: rgba(255, 255, 255, .015);
+  --glass-lo: rgba(255, 255, 255, .05);
+  --glass-rim: rgba(255, 255, 255, .013);
+  --glass-edge: rgba(255, 255, 255, .06);
+
+  --wash-1: rgba(108, 99, 255, .2);
+  --wash-2: rgba(0, 212, 170, .09);
+  --radius: 6px;
+  --display: 'Archivo', 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme="light"] {
+  --accent: #5147e0;
+  --accent2: #007a62;
+  --on-accent2: #ffffff;
+  --accent-glow: rgba(81, 71, 224, .16);
+  --accent2-glow: rgba(0, 122, 98, .16);
+
+  --bg: #eef0f8;
+  --bg2: #ffffff;
+  --bg3: #e6e9f5;
+  --card: rgba(255, 255, 255, .92);
+  --card-border: rgba(81, 71, 224, .2);
+  --text: #14162b;
+  --text2: #474b69;
+  --text3: #636885;
+  --nav-bg: rgba(238, 240, 248, .86);
+  --shadow: 0 18px 44px rgba(40, 40, 110, .13);
+
+  --frost: rgba(238, 240, 248, .66);
+  --glass-hi: rgba(255, 255, 255, .8);
+  --glass-lo: rgba(255, 255, 255, .4);
+  --glass-rim: rgba(81, 71, 224, .14);
+  --glass-edge: #ffffff;
+
+  --wash-1: rgba(108, 99, 255, .17);
+  --wash-2: rgba(0, 180, 145, .13);
+}
+
+/* ─── PAGE AND BACKGROUND ───────────────────────────────────────── */
+body {
+  font-family: var(--display);
+}
+
+button {
+  font-family: inherit;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60vw 70vh at 88% -5%, var(--wash-1), transparent 70%),
+    radial-gradient(55vw 60vh at 0% 105%, var(--wash-2), transparent 70%);
+}
+
+#canvas-bg {
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  /* quieter behind the text column, so no trace strikes through a line */
+  -webkit-mask: linear-gradient(90deg, #000 calc(50% - 610px), rgba(0, 0, 0, .22) calc(50% - 510px), rgba(0, 0, 0, .22) 48%, #000 54%);
+  mask: linear-gradient(90deg, #000 calc(50% - 610px), rgba(0, 0, 0, .22) calc(50% - 510px), rgba(0, 0, 0, .22) 48%, #000 54%);
+}
+
+::selection {
+  background: var(--accent2);
+  color: var(--on-accent2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 3px;
+}
+
+section {
+  padding: clamp(3.5rem, 9vh, 6.5rem) 0;
+  /* clears the nav and the profile card */
+  scroll-margin-top: 84px;
+}
+
+/* ─── TYPE ──────────────────────────────────────────────────────── */
+.section-title,
+.hero-name {
+  font-stretch: 122%;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-weight: 750;
+}
+
+.gradient-text {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--accent);
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.skill-category h3 {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: .85rem;
+}
+
+.hero-summary,
+.about-body p {
+  text-align: left;
+}
+
+/* ─── NAV ───────────────────────────────────────────────────────── */
+.nav-logo {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+/* the profile card sits right below, so the nav casts no shadow on it */
+#topnav.scrolled {
+  box-shadow: none;
+}
+
+.nav-links a,
+.btn-cv,
+#theme-toggle,
+.btn-hire,
+.sidenav-dot .dot-label {
+  border-radius: var(--radius);
+}
+
+.nav-links a.active {
+  background: none;
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent2);
+  border-radius: 0;
+}
+
+.btn-hire,
+.btn-primary,
+.btn-large {
+  background: var(--accent2);
+  color: var(--on-accent2) !important;
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.btn-primary:hover,
+.btn-large:hover {
+  box-shadow: 0 8px 30px var(--accent2-glow);
+}
+
+.btn-secondary {
+  border-radius: var(--radius);
+  border-color: var(--accent);
+}
+
+.btn-secondary .gradient-text {
+  color: var(--text);
+}
+
+/* ─── CARDS: one surface, corner brackets, pointer-lit edge ─────── */
+.hero-card,
+.achievement-card,
+.exp-card,
+.project-card,
+.cert-card,
+.edu-card,
+.lang-card,
+.contact-item {
+  --tick: 12px;
+  position: relative;
+  overflow: visible;
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+/* corner brackets */
+.hero-card::before,
+.achievement-card::before,
+.exp-card::before,
+.project-card::before,
+.cert-card::before,
+.edu-card::before,
+.lang-card::before,
+.contact-item::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  opacity: .6;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 0 / var(--tick) 1.5px,
+    linear-gradient(var(--accent), var(--accent)) 0 0 / 1.5px var(--tick),
+    linear-gradient(var(--accent), var(--accent)) 100% 100% / var(--tick) 1.5px,
+    linear-gradient(var(--accent), var(--accent)) 100% 100% / 1.5px var(--tick);
+  background-repeat: no-repeat;
+  transition: background-size .35s cubic-bezier(.2, .8, .2, 1), opacity .3s;
+}
+
+/* light that follows the pointer (position set in background.js) */
+.hero-card::after,
+.achievement-card::after,
+.exp-card::after,
+.project-card::after,
+.cert-card::after,
+.edu-card::after,
+.lang-card::after,
+.contact-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--accent-glow), transparent 65%);
+}
+
+@media(hover:hover) {
+
+  .hero-card:hover,
+  .achievement-card:hover,
+  .exp-card:hover,
+  .project-card:hover,
+  .cert-card:hover,
+  .edu-card:hover,
+  .lang-card:hover,
+  .contact-item:hover {
+    --tick: 34px;
+    transform: none;
+    box-shadow: var(--shadow);
+    border-color: var(--accent);
+  }
+
+  .hero-card:hover::before,
+  .achievement-card:hover::before,
+  .exp-card:hover::before,
+  .project-card:hover::before,
+  .cert-card:hover::before,
+  .edu-card:hover::before,
+  .lang-card:hover::before,
+  .contact-item:hover::before {
+    opacity: 1;
+  }
+
+  .hero-card:hover::after,
+  .achievement-card:hover::after,
+  .exp-card:hover::after,
+  .project-card:hover::after,
+  .cert-card:hover::after,
+  .edu-card:hover::after,
+  .lang-card:hover::after,
+  .contact-item:hover::after {
+    opacity: .7;
+  }
+}
+
+/* keep content above the light */
+.exp-card > *,
+.project-card > *,
+.achievement-card > *,
+.contact-item > *,
+.edu-card > *,
+.lang-card > *,
+.cert-card > :not(.cert-ext-link) {
+  position: relative;
+  z-index: 1;
+}
+
+.cert-ext-link {
+  z-index: 1;
+}
+
+.achievement-icon,
+.contact-icon {
+  background: var(--accent-solid);
+  border-radius: var(--radius);
+}
+
+.exp-logo,
+.project-logo,
+.edu-icon {
+  border-radius: var(--radius);
+}
+
+.exp-logo img,
+.project-logo img,
+.edu-icon img {
+  border-radius: 5px;
+}
+
+/* ─── HERO: portrait standing behind the editor window ──────────── */
+#hero {
+  padding-top: 88px;
+  padding-bottom: 2.5rem;
+}
+
+.hero-grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+}
+
+.hero-greeting {
+  gap: 1em;
+  font-family: var(--mono);
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hero-greeting::before {
+  width: .6em;
+  height: .6em;
+  border-radius: 50%;
+  animation: live 2.2s ease-out infinite;
+}
+
+@keyframes live {
+  from {
+    box-shadow: 0 0 0 0 var(--accent2);
+  }
+
+  70%,
+  to {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.hero-name {
+  font-size: clamp(2.6rem, 5.6vw, 4.5rem);
+  font-weight: 800;
+  line-height: .98;
+  margin-bottom: .8rem;
+}
+
+.hero-title {
+  color: var(--text);
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  margin-bottom: .7rem;
+}
+
+.hero-summary {
+  max-width: 54ch;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.hero-ctas {
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  border-radius: 4px;
+  background: var(--card);
+}
+
+.hero-photo-ring {
+  width: 300px;
+  height: 300px;
+  padding: 0;
+  margin: 0 auto -1px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* survey rings behind the portrait */
+.hero-photo-ring::before,
+.hero-photo-mobile-ring::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, transparent 0 33px, var(--card-border) 33px 34px),
+    radial-gradient(circle, var(--accent-glow), transparent 65%);
+  -webkit-mask: radial-gradient(circle, #000 35%, transparent 70%);
+  mask: radial-gradient(circle, #000 35%, transparent 70%);
+}
+
+.hero-photo,
+.hero-photo-mobile-ring img {
+  position: relative;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.hero-photo-initials {
+  position: relative;
+}
+
+.hero-card {
+  z-index: 1;
+  background: var(--bg2);
+  padding: 0 0 1.1rem;
+  font-family: var(--mono);
+  font-size: .76rem;
+  line-height: 1.7;
+  box-shadow: var(--shadow);
+}
+
+.hero-card .card-dots {
+  align-items: center;
+  margin: 0 0 .9rem;
+  padding: .7rem 1rem;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.hero-card .card-dots span {
+  width: 10px;
+  height: 10px;
+}
+
+.hero-card pre {
+  padding: 0 1.25rem;
+  overflow-x: auto;
+}
+
+.hero-card code {
+  font-family: inherit;
+}
+
+.code-num {
+  color: #f0a500;
+}
+
+[data-theme="light"] .code-num,
+[data-theme="light"] .badge-startup {
+  color: #8f5b00;
+}
+
+[data-theme="light"] .badge-freelance,
+[data-theme="light"] .project-tag.tag-red {
+  color: #c02f2f;
+}
+
+/* ─── PROFILE CARD: the hero collapses into this on scroll ──────── */
+.profile-bar {
+  position: fixed;
+  z-index: 95;
+  top: 72px;
+  left: 50%;
+  width: min(1100px - 2 * 1.5rem, 100% - 2rem);
+  height: 62px;
+  padding: 0 1rem;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template: 'name status avatar' auto 'title status avatar' auto / 1fr auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 1.25rem;
+  color: var(--text);
+  visibility: hidden;
+}
+
+.profile-bar.moving {
+  visibility: visible;
+}
+
+.profile-bar:not(.docked) {
+  pointer-events: none;
+}
+
+.profile-bar:hover {
+  color: var(--text);
+}
+
+/* --surface goes from 0 to 1 as the card forms.
+   Blur zone: edge to edge, from behind the nav to 8px below the card (the
+   same gap as above it), so page text never shows around the card. Blur
+   thins out near an element's own edge and lets sharp text through, so the
+   zone is made 80px larger on every side and clipped back. */
+.profile-bar::before {
+  content: '';
+  position: absolute;
+  top: -152px;
+  bottom: -88px;
+  left: calc(50% - 50vw - 80px);
+  width: calc(100vw + 160px);
+  clip-path: inset(80px);
+  pointer-events: none;
+  opacity: var(--surface, 0);
+  background: var(--frost);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+}
+
+/* the glass card itself: clear fill, bright rim, soft sheen */
+.pb-surface {
+  position: absolute;
+  inset: 0;
+  opacity: var(--surface, 0);
+  border-radius: 20px;
+  background: linear-gradient(170deg, var(--glass-hi), var(--glass-lo) 55%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px var(--glass-rim),
+    inset 0 1.5px 1px -.5px var(--glass-edge),
+    inset 0 -1px 1px -.5px var(--glass-rim),
+    0 6px 22px rgba(2, 3, 12, .22);
+  transition: background-color .2s;
+}
+
+.profile-bar:hover .pb-surface {
+  background-color: var(--glass-lo);
+}
+
+.pb-first,
+.pb-last,
+.pb-title {
+  display: inline-block;
+  position: relative;
+  transform-origin: 0 50%;
+  white-space: nowrap;
+}
+
+.pb-name {
+  grid-area: name;
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-stretch: 122%;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+
+.pb-title {
+  grid-area: title;
+  justify-self: start;
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pb-status {
+  grid-area: status;
+  position: relative;
+  white-space: nowrap;
+  opacity: var(--status, 0);
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--accent2);
+}
+
+.pb-status::before {
+  content: '';
+  width: .6em;
+  height: .6em;
+  border-radius: 50%;
+  background: var(--accent2);
+  animation: live 2.2s ease-out infinite;
+}
+
+.pb-avatar {
+  grid-area: avatar;
+  position: relative;
+  width: 46px;
+  height: 46px;
+}
+
+.pb-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.pb-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-solid);
+  opacity: var(--disc, 0);
+}
+
+/* zooms in on the face as the avatar gets small */
+.pb-photo img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  transform-origin: 48% 8%;
+}
+
+/* while the card is moving it stands in for these */
+#hero.collapsing :is(.hero-name, .hero-title, .hero-photo, .hero-photo-mobile-ring img) {
+  opacity: 0;
+}
+
+.hero-photo-ring::before,
+.hero-photo-mobile-ring::before {
+  opacity: calc(1 - var(--collapse, 0));
+}
+
+/* stats read as one instrument strip, not three boxes */
+.stats-row {
+  gap: 0;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.stat-card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  text-align: center;
+  padding: 1rem .75rem 0;
+}
+
+.stat-card:hover {
+  transform: none;
+}
+
+.stat-card + .stat-card {
+  border-left: 1px solid var(--card-border);
+}
+
+.stat-num {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--text);
+  font-stretch: 122%;
+  font-weight: 750;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+/* ─── EXPERIENCE ────────────────────────────────────────────────── */
+.timeline::before {
+  background: linear-gradient(to bottom, var(--accent2), var(--accent) 12%, var(--card-border) 92%, transparent);
+}
+
+.timeline-dot {
+  border-radius: 3px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 1.5px var(--accent);
+  background: var(--bg);
+}
+
+.timeline-item:hover .timeline-dot {
+  transform: rotate(45deg) scale(1.25);
+  background: var(--accent);
+}
+
+.timeline-item:first-child .timeline-dot {
+  background: var(--accent2);
+  box-shadow: 0 0 0 1.5px var(--accent2), 0 0 22px var(--accent2);
+}
+
+.exp-card {
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+
+.exp-role {
+  font-size: 1.12rem;
+}
+
+.exp-summary {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: var(--text);
+  font-size: .95rem;
+  max-width: 78ch;
+}
+
+.exp-bullets li {
+  max-width: 88ch;
+}
+
+.exp-badge,
+.project-tag {
+  border-radius: 4px;
+}
+
+.project-tag {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: .72rem;
+}
+
+.exp-story-toggle {
+  border-radius: var(--radius);
+}
+
+.exp-story-inner {
+  border-left: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--card-border);
+}
+
+/* ─── TECH TAGS AND SKILL CHIPS: compact icon + label ───────────── */
+.tech-tag,
+.skill-chip {
+  flex-direction: row;
+  min-width: 0;
+  border-radius: 4px;
+  gap: .45rem;
+}
+
+.tech-tag {
+  flex: 0 0 auto;
+  padding: .28rem .55rem;
+  font-size: .72rem;
+  color: var(--text2);
+  border-color: var(--card-border);
+}
+
+.tech-tag:hover {
+  color: var(--text);
+  transform: none;
+}
+
+.skill-chip {
+  flex: 0 0 auto;
+  padding: .45rem .7rem;
+  font-size: .82rem;
+}
+
+.skill-chip:hover {
+  transform: none;
+}
+
+.tech-tag i[class*="devicon"] {
+  font-size: 15px;
+}
+
+.tech-tag .tech-icon-img {
+  width: 15px;
+  height: 15px;
+}
+
+.skill-chip i[class*="devicon"] {
+  font-size: 19px;
+}
+
+.skill-chip .tech-icon-img {
+  width: 19px;
+  height: 19px;
+}
+
+.skill-chip.highlight {
+  color: var(--text);
+  border-color: var(--accent2);
+  background: var(--accent2-glow);
+}
+
+/* ─── SKILL BARS: segmented meters ──────────────────────────────── */
+.skill-bar-track {
+  height: 12px;
+  border-radius: 0;
+  background: var(--card-border);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 9px);
+  mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 9px);
+}
+
+.skill-bar-fill {
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--accent-solid), var(--accent2));
+}
+
+/* ─── LEADERSHIP NETWORK ────────────────────────────────────────── */
+.rm-icon,
+.rm-node-minor .rm-icon,
+.rm-node-large .rm-icon,
+.rm-node:hover .rm-icon,
+.rm-node-minor:hover .rm-icon,
+.rm-node-large:hover .rm-icon {
+  border-radius: 10px;
+  background: var(--bg2);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 0 6px var(--bg);
+}
+
+.rm-node-minor .rm-icon,
+.rm-node-minor:hover .rm-icon {
+  border-color: var(--text3);
+}
+
+.rm-node-large .rm-icon,
+.rm-node-large:hover .rm-icon {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+}
+
+.rm-node:hover .rm-icon,
+.rm-node-minor:hover .rm-icon,
+.rm-node-large:hover .rm-icon {
+  border-color: var(--accent2);
+}
+
+.rm-icon svg.lucide {
+  color: var(--accent);
+  filter: none;
+}
+
+.rm-node-minor .rm-icon svg.lucide {
+  color: var(--text2);
+}
+
+.rm-node-large .rm-icon svg.lucide {
+  color: #fff;
+}
+
+/* ─── EDUCATION AND LANGUAGES ───────────────────────────────────── */
+@media(min-width:769px) {
+  .certs-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .cert-card {
+    grid-column: span 2;
+  }
+
+  .cert-card:nth-child(-n+2) {
+    grid-column: span 3;
+  }
+
+  .lang-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.lang-dot {
+  border-radius: 2px;
+}
+
+.lang-dot.filled {
+  background: var(--accent2);
+}
+
+/* ─── SMALL SCREENS ─────────────────────────────────────────────── */
+@media(max-width:768px) {
+  #canvas-bg {
+    -webkit-mask: none;
+    mask: none;
+    opacity: .4;
+  }
+
+  section {
+    padding: clamp(1.5rem, 1vh, 6.5rem) 0;
+    scroll-margin-top: 146px;
+  }
+
+  .profile-bar {
+    height: 78px;
+    padding: 0 .8rem;
+    grid-template: 'avatar name' auto 'avatar title' auto 'avatar status' auto / auto 1fr;
+    column-gap: .8rem;
+  }
+
+  .pb-name {
+    font-size: 1rem;
+  }
+
+  .pb-title {
+    font-size: .76rem;
+  }
+
+  .pb-status {
+    justify-self: start;
+    font-size: .68rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
+  }
+
+  .hero-greeting::before {
+    display: inline-block;
+  }
+
+  /* full name on one line: it is about 10em wide, in a 90vw column */
+  .hero-name {
+    font-size: min(8.7vw, 4rem);
+    white-space: nowrap;
+  }
+
+  .hero-name br {
+    display: none;
+  }
+
+  .hero-ctas,
+  .hero-badges {
+    justify-content: flex-start !important;
+  }
+
+  .hero-summary {
+    font-size: .95rem;
+  }
+
+  .hero-photo-mobile {
+    margin: .5rem 0 1.25rem;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .hero-photo-mobile-ring {
+    position: relative;
+    width: 204px;
+    height: 204px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .hero-photo-mobile-ring img {
+    border-radius: 0;
+  }
+
+  .stat-num {
+    font-size: 1.45rem;
+  }
+
+  .stat-card {
+    padding: .9rem .4rem 0;
+  }
+
+  .stat-label {
+    font-size: .74rem;
+  }
+}
+
+/* ─── REDUCED MOTION ────────────────────────────────────────────── */
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
