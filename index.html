@@ -2493,6 +2493,15 @@
     </div>
   </nav>
 
+  <!-- Compact profile card: the hero collapses into it on scroll (profile-header.js) -->
+  <a href="#hero" class="profile-bar" id="profile-bar" aria-label="M. Roshdy Kamel, back to top" inert>
+    <span class="pb-surface"></span>
+    <span class="pb-avatar"><span class="pb-photo"><img src="./profile.png" alt="" /></span></span>
+    <span class="pb-name"><span class="pb-first">M. Roshdy</span> <span class="pb-last gradient-text">Kamel</span></span>
+    <span class="pb-title">Principal Enterprise Solutions Architect</span>
+    <span class="pb-status">Available for opportunities</span>
+  </a>
+
   <!-- Mobile menu -->
   <div class="mobile-menu" id="mobile-menu">
     <a href="#hero" class="mobile-nav-link"><i data-lucide="home"></i> Home</a>
@@ -2528,7 +2537,7 @@
               <img src="./profile.png" alt="M. Roshdy Kamel" loading="eager" onerror="this.style.display='none'" />
             </div>
           </div>
-          <h1 class="hero-name">M. Roshdy<br><span class="gradient-text">Kamel</span></h1>
+          <h1 class="hero-name"><span class="hero-first">M. Roshdy</span><br><span class="gradient-text">Kamel</span></h1>
           <p class="hero-title">Principal Enterprise Solutions Architect</p>
           <span class="badge title"><i data-lucide="map-pin"></i> Cairo, EG</span>
           <span class="badge title"><i data-lucide="map-pin"></i> Riyadh, KSA</span>
@@ -3588,6 +3597,7 @@
   <!-- JAVASCRIPT -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <script src="./background.js"></script>
+  <script src="./profile-header.js"></script>
   <script>
     /* ── Theme Toggle ─────────────────────────────────────────────── */
     const html = document.documentElement;
@@ -3675,7 +3685,7 @@
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 60) {
         return sections[sections.length - 1];
       }
-      const scrollY = window.scrollY + 100;
+      const scrollY = window.scrollY + 140;
       let active = sections[0];
       sections.forEach(id => {
         const el = document.getElementById(id);

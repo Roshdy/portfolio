@@ -10,6 +10,7 @@ Built as static files — no framework, no build step, no npm.
   index.html       ← content, base styles and page logic
   theme.css            ← visual theme, loaded after the base styles (colors, type, cards, hero)
   background.js        ← animated circuit background + pointer light on cards
+  profile-header.js    ← collapses the hero identity into a fixed profile card on scroll
   profile.jpg          ← place your photo here (referenced as ./profile.jpg)
   CLAUDE.md            ← this file
 ```
