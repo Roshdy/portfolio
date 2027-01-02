@@ -25,6 +25,12 @@
   --nav-bg: rgba(8, 9, 20, .82);
   --shadow: 0 18px 50px rgba(2, 3, 12, .55);
 
+  --frost: rgba(8, 9, 20, .66);
+  --glass-hi: rgba(255, 255, 255, .15);
+  --glass-lo: rgba(255, 255, 255, .05);
+  --glass-rim: rgba(255, 255, 255, .13);
+  --glass-edge: rgba(255, 255, 255, .6);
+
   --wash-1: rgba(108, 99, 255, .2);
   --wash-2: rgba(0, 212, 170, .09);
   --radius: 6px;
@@ -49,6 +55,12 @@
   --text3: #636885;
   --nav-bg: rgba(238, 240, 248, .86);
   --shadow: 0 18px 44px rgba(40, 40, 110, .13);
+
+  --frost: rgba(238, 240, 248, .66);
+  --glass-hi: rgba(255, 255, 255, .8);
+  --glass-lo: rgba(255, 255, 255, .4);
+  --glass-rim: rgba(81, 71, 224, .14);
+  --glass-edge: #ffffff;
 
   --wash-1: rgba(108, 99, 255, .17);
   --wash-2: rgba(0, 180, 145, .13);
@@ -142,6 +154,11 @@ section {
 .nav-logo {
   font-family: var(--mono);
   font-weight: 500;
+}
+
+/* the profile card sits right below, so the nav casts no shadow on it */
+#topnav.scrolled {
+  box-shadow: none;
 }
 
 .nav-links a,
@@ -490,32 +507,45 @@ section {
   color: var(--text);
 }
 
-/* --surface goes from 0 to 1 as the card forms */
+/* --surface goes from 0 to 1 as the card forms.
+   Blur zone: edge to edge, from behind the nav to 8px below the card (the
+   same gap as above it), so page text never shows around the card. Blur
+   thins out near an element's own edge and lets sharp text through, so the
+   zone is made 80px larger on every side and clipped back. */
+.profile-bar::before {
+  content: '';
+  position: absolute;
+  top: -152px;
+  bottom: -88px;
+  left: calc(50% - 50vw - 80px);
+  width: calc(100vw + 160px);
+  clip-path: inset(80px);
+  pointer-events: none;
+  opacity: var(--surface, 0);
+  background: var(--frost);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+}
+
+/* the glass card itself: clear fill, bright rim, soft sheen */
 .pb-surface {
   position: absolute;
   inset: 0;
   opacity: var(--surface, 0);
-  background: var(--bg2);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  transition: border-color .2s;
-}
-
-.pb-surface::before {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  background:
-    linear-gradient(var(--accent), var(--accent)) 0 0 / 12px 1.5px,
-    linear-gradient(var(--accent), var(--accent)) 0 0 / 1.5px 12px,
-    linear-gradient(var(--accent), var(--accent)) 100% 100% / 12px 1.5px,
-    linear-gradient(var(--accent), var(--accent)) 100% 100% / 1.5px 12px;
-  background-repeat: no-repeat;
+  border-radius: 20px;
+  background: linear-gradient(170deg, var(--glass-hi), var(--glass-lo) 55%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px var(--glass-rim),
+    inset 0 1.5px 1px -.5px var(--glass-edge),
+    inset 0 -1px 1px -.5px var(--glass-rim),
+    0 6px 22px rgba(2, 3, 12, .22);
+  transition: background-color .2s;
 }
 
 .profile-bar:hover .pb-surface {
-  border-color: var(--accent);
+  background-color: var(--glass-lo);
 }
 
 .pb-first,
