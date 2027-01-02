@@ -23,7 +23,7 @@ The CV is generated as a country-specific PDF from the portfolio content.
 - Fade-in on scroll, staggered timeline animations, animated skill bars
 - **Profile photo** in hero right column — gradient ring, pulsing glow, fallback to "MRK" initials
 - **Download CV** button in nav → country-specific PDF generated from current portfolio content
-- **Company logos** — Clearbit real logos for Mal Fintech, VIBO, Albawardi, KEE Action Sports, Al-Jazira Capital; SVG initials for EBS, Al-Joman, UIG, Egyptian Army, Barada, SuperKoshk
+- **Company logos** — stored in `img/`, with a Lucide icon as fallback
 - Full deploy tweaks: OG tags, Twitter Card, JSON-LD Person schema, canonical, favicon, robots, theme-color, lazy loading
 
 ## Key constants to know
@@ -55,8 +55,9 @@ The CV is generated as a country-specific PDF from the portfolio content.
 ```
 
 ## Company logos approach
-- **Has real domain** → `https://logo.clearbit.com/{domain}` with onerror fallback to Google Favicon API
-- **No web presence** → inline `data:image/svg+xml` with dark bg + colored initials, no external dependency
+- Logos are files in `img/`, referenced as `./img/{name}`, with an `onerror` fallback to a Lucide icon. Do not use an outside logo service (Clearbit's closed on 8 December 2025)
+- Transparent or wide logos: add the `logo-light` class to `.project-logo` for a white tile that shows the whole logo
+- PMI shows an icon on purpose: PMI only allows its logo under its own agreement
 
 ## What still needs doing (known TODOs)
 - [ ] Test generated CV output for both Egypt and Saudi Arabia

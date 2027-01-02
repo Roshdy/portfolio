@@ -1368,6 +1368,16 @@
       border-radius: 10px
     }
 
+    /* Transparent or wide logos: show whole, on white so they read in both themes */
+    .project-logo.logo-light {
+      background: #fff
+    }
+
+    .project-logo.logo-light img {
+      object-fit: contain;
+      padding: 5px
+    }
+
     .project-links {
       display: flex;
       gap: .5rem
@@ -2955,8 +2965,8 @@
         <!-- Mal Fintech -->
         <div class="project-card fade-in">
           <div class="project-header">
-            <div class="project-logo">
-              <img src="https://logo.clearbit.com/malfintech.com" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=malfintech.com&sz=64'" alt="Mal Fintech logo" loading="lazy" />
+            <div class="project-logo logo-light">
+              <img src="./img/malfintech.webp" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Mal Fintech logo" loading="lazy" />
               <span class="logo-fallback"><i data-lucide="building-2"></i></span>
             </div>
             <div class="project-links">
@@ -2985,7 +2995,7 @@
         <div class="project-card fade-in">
           <div class="project-header">
             <div class="project-logo">
-              <img src="https://logo.clearbit.com/viboapp.com" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=viboapp.com&sz=64'" alt="VIBO logo" loading="lazy" />
+              <img src="./img/vibo.webp" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'" alt="VIBO logo" loading="lazy" />
               <span class="logo-fallback"><i data-lucide="building-2"></i></span>
             </div>
             <div class="project-links">
@@ -3040,8 +3050,8 @@
         <!-- Albawardi -->
         <div class="project-card fade-in">
           <div class="project-header">
-            <div class="project-logo">
-              <img src="https://logo.clearbit.com/albawardi.com" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=albawardi.com&sz=64'" alt="Albawardi logo" loading="lazy" />
+            <div class="project-logo logo-light">
+              <img src="./img/albawardi.svg" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Albawardi logo" loading="lazy" />
               <span class="logo-fallback"><i data-lucide="building-2"></i></span>
             </div>
             <div class="project-links">
@@ -3380,8 +3390,7 @@
           <a class="cert-card" href="https://pmi.org" target="_blank" rel="noopener">
             <span class="cert-ext-link"><i data-lucide="external-link"></i></span>
             <div class="project-logo">
-              <img src="https://logo.clearbit.com/pmi.org" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=pmi.org&sz=64'" alt="PMI logo" loading="lazy" />
-              <span class="logo-fallback"><i data-lucide="building-2"></i></span>
+              <span class="logo-fallback" style="display:flex"><i data-lucide="award"></i></span>
             </div>
             <div class="cert-info">
               <h4>PMP</h4>
@@ -3391,8 +3400,8 @@
           </a>
           <a class="cert-card" href="https://credentials.professional.mit.edu/cf6a60ce-fdeb-4f75-90ca-87e3a14456b9#acc.JGCUqE4c" target="_blank" rel="noopener">
             <span class="cert-ext-link"><i data-lucide="external-link"></i></span>
-            <div class="project-logo">
-              <img src="https://logo.clearbit.com/mit.edu" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=mit.edu&sz=64'" alt="MIT logo" loading="lazy" />
+            <div class="project-logo logo-light">
+              <img src="./img/mit.png" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'" alt="MIT logo" loading="lazy" />
               <span class="logo-fallback"><i data-lucide="building-2"></i></span>
             </div>
             <div class="cert-info">
@@ -3425,8 +3434,8 @@
             </div>
           </div>
           <div class="cert-card">
-            <div class="project-logo">
-              <img src="https://logo.clearbit.com/php.net" onerror="this.onerror=function(){this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'};this.src='https://www.google.com/s2/favicons?domain=php.net&sz=64'" alt="PHP logo" loading="lazy" />
+            <div class="project-logo logo-light">
+              <img src="./img/php.svg" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'" alt="PHP logo" loading="lazy" />
               <span class="logo-fallback"><i data-lucide="code-2"></i></span>
             </div>
             <div class="cert-info">
